@@ -72,6 +72,18 @@ export class Player implements OnInit, OnDestroy {
     this.startBuffer();
   }
 
+  skip() {
+    this.jumpToExercise(this.currentExerciseIndex + 1);
+  }
+
+  previous() {
+    this.jumpToExercise(this.currentExerciseIndex - 1);
+  }
+
+  get hasPrevious(): boolean {
+    return this.currentExerciseIndex > 0;
+  }
+
   jumpToExercise(index: number) {
     if (!this.routine || index < 0 || index >= this.routine.exercises.length) return;
 

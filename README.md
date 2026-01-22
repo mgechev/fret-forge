@@ -1,59 +1,40 @@
-# GuitarPractice
+# FretForge 🎸🔥
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+**FretForge** is the ultimate practice companion for guitarists who want to build speed, stamina, and precision without burning out. Designed with a "True Black" dark mode aesthetic, it helps you stay consistent with structured weekly plans and intelligent practice tools.
 
-## Development server
+## Key Features
 
-To start a local development server, run:
+### 📅 Weekly Scheduling
+- **Structured Plans**: Choose from curated programs like "Path to Mastery" or "Metallica Master Class".
+- **Sustainable Progress**: Balance high-intensity "Chops" days with "Active Recovery" and "Rest" days to prevent injury.
+- **Buffers**: Copy and paste daily plans to customize your schedule.
 
-```bash
-ng serve
-```
+### 🎸 Smart Player
+- **Interactive Exercises**: Click any exercise to jump straight in.
+- **5-Second "Get Ready" Buffer**: Gives you time to grab your pick before the timer starts.
+- **Metronome Integration**: Built-in metronome that auto-sets to the exercise's target BPM.
+- **Navigation Controls**: Skip, Go Back, or Pause with ease.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 🤘 Programs
+- **4-Week Path to Mastery**: A comprehensive routine strictly balancing technique (Spider Walk, Trill Drills) with repertoire (Metallica, Pink Floyd).
+- **Metallica Master Class**: Focus on down-picking endurance and speed.
 
-## Code scaffolding
+## Tech Stack
+- **Framework**: Angular 19+ (Standalone Components)
+- **Styling**: Tailwind CSS (with optimized Dark Mode)
+- **Data**: JSON-based routine definitions for easy extensibility.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting Started
 
-```bash
-ng generate component component-name
-```
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+2. **Run the App**:
+   ```bash
+   npm start
+   ```
+   Navigate to `http://localhost:4200`.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+3. **Rock On!**

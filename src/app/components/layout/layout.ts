@@ -13,7 +13,7 @@ import { CommonModule } from '@angular/common';
           <div class="flex justify-between h-16">
             <div class="flex">
               <div class="flex-shrink-0 flex items-center">
-                <span class="text-xl font-bold text-indigo-600 dark:text-indigo-400">GuitarPractice</span>
+                <a routerLink="/dashboard" class="text-xl font-bold text-indigo-600 dark:text-indigo-400 no-underline">FretForge</a>
               </div>
               <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
                 <a routerLink="/dashboard" 
