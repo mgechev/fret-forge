@@ -19,7 +19,7 @@ export class AudioService {
     }
   }
 
-  private initContext() {
+  public initContext() {
     if (!this.audioContext) {
       this.audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
     }

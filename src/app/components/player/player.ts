@@ -112,6 +112,7 @@ export class Player implements OnInit, OnDestroy {
   }
 
   async togglePrecisionMode() {
+    this.audioService.initContext();
     this.isPrecisionMode = !this.isPrecisionMode;
     if (this.isPrecisionMode) {
       try {
