@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DataService } from '../../services/data';
 import { AudioService } from '../../services/audio';
 import { TimerService } from '../../services/timer';
+import { AudioAnalysisService } from '../../services/audio-analysis';
 import { Routine, Exercise } from '../../models/routine.model';
 
 @Component({
@@ -25,9 +26,20 @@ export class Player implements OnInit, OnDestroy {
   bufferTimeRemaining = 5;
   private readonly BUFFER_DURATION = 5;
 
+  // Precision Mode State
+  isPrecisionMode = false;
+  precisionScore = 0; // 0-100
+  precisionHits = 0;
+  precisionTotal = 0;
+  lastBeatTime = 0;
+
+  private analysisSubscription: any;
+  private beatSubscription: any;
+
   constructor(
     private dataService: DataService,
     private audioService: AudioService,
+    private audioAnalysisService: AudioAnalysisService,
     private timerService: TimerService,
     private route: ActivatedRoute,
     private router: Router
@@ -47,6 +59,7 @@ export class Player implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.stop();
+    this.stopPrecisionMode();
   }
 
   get currentExercise(): Exercise | undefined {
@@ -66,6 +79,10 @@ export class Player implements OnInit, OnDestroy {
     return ((total - this.timeRemaining) / total) * 100;
   }
 
+  get hasPrevious(): boolean {
+    return this.currentExerciseIndex > 0;
+  }
+
   start() {
     if (!this.routine || this.routine.exercises.length === 0) return;
     this.isPlaying = true;
@@ -80,10 +97,6 @@ export class Player implements OnInit, OnDestroy {
     this.jumpToExercise(this.currentExerciseIndex - 1);
   }
 
-  get hasPrevious(): boolean {
-    return this.currentExerciseIndex > 0;
-  }
-
   jumpToExercise(index: number) {
     if (!this.routine || index < 0 || index >= this.routine.exercises.length) return;
 
@@ -96,6 +109,65 @@ export class Player implements OnInit, OnDestroy {
       this.isPlaying = true;
       this.startBuffer();
     }
+  }
+
+  async togglePrecisionMode() {
+    this.isPrecisionMode = !this.isPrecisionMode;
+    if (this.isPrecisionMode) {
+      try {
+        await this.audioAnalysisService.start(this.audioService.context || undefined);
+        this.startPrecisionTracking();
+      } catch (err) {
+        console.error('Failed to start precision mode', err);
+        this.isPrecisionMode = false;
+        alert('Could not access microphone. Precision mode disabled.');
+      }
+    } else {
+      this.stopPrecisionMode();
+    }
+  }
+
+  private startPrecisionTracking() {
+    // Listen for beats from metronome
+    this.beatSubscription = this.audioService.onBeat$.subscribe(time => {
+      this.lastBeatTime = time;
+    });
+
+    // Listen for onsets from mic
+    this.analysisSubscription = this.audioAnalysisService.onOnset.subscribe(time => {
+      this.handleOnset(time);
+    });
+  }
+
+  private stopPrecisionMode() {
+    if (this.analysisSubscription) {
+      this.analysisSubscription.unsubscribe();
+      this.analysisSubscription = null;
+    }
+    if (this.beatSubscription) {
+      this.beatSubscription.unsubscribe();
+      this.beatSubscription = null;
+    }
+    this.audioAnalysisService.stop();
+    this.precisionHits = 0;
+    this.precisionTotal = 0;
+    this.precisionScore = 0;
+  }
+
+  private handleOnset(time: number) {
+    if (!this.isPlaying || this.isPaused || this.isBuffering) return;
+
+    // Calculate difference from last beat matching the current time context
+    // Note: time and lastBeatTime are from AudioContext.currentTime
+    const diff = Math.abs(time - this.lastBeatTime);
+
+    // Window: 100ms (0.1s)
+    this.precisionTotal++;
+    if (diff < 0.1) {
+      this.precisionHits++;
+    }
+
+    this.precisionScore = Math.round((this.precisionHits / this.precisionTotal) * 100);
   }
 
   private startBuffer() {
@@ -192,6 +264,10 @@ export class Player implements OnInit, OnDestroy {
     this.isPaused = false;
     this.currentExerciseIndex = 0;
     this.isBuffering = false;
+    if (this.isPrecisionMode) {
+      this.stopPrecisionMode();
+      this.isPrecisionMode = false;
+    }
   }
 
   finish() {

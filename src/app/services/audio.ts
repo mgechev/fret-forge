@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -55,6 +56,14 @@ export class AudioService {
     this.nextNoteTime += secondsPerBeat;
   }
 
+  public onBeat$ = new Subject<number>();
+
+  get context(): AudioContext | null {
+    return this.audioContext;
+  }
+
+  // ...
+
   private scheduleNote(time: number) {
     if (!this.audioContext) return;
     const osc = this.audioContext.createOscillator();
@@ -70,6 +79,9 @@ export class AudioService {
 
     osc.start(time);
     osc.stop(time + 0.03);
+
+    // Emit the beat time (for sync checking)
+    this.onBeat$.next(time);
   }
 
   private scheduler() {
