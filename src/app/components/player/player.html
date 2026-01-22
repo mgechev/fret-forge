@@ -12,12 +12,23 @@
 
         <div class="bg-white dark:bg-gray-800 shadow sm:rounded-lg overflow-hidden text-left">
             <ul class="divide-y divide-gray-200 dark:divide-gray-700">
-                <li *ngFor="let ex of routine.exercises"
-                    class="px-4 py-4 sm:px-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition duration-150 ease-in-out">
+                <li *ngFor="let ex of routine.exercises; let i = index" (click)="isPlaying ? jumpToExercise(i) : null"
+                    [class.cursor-pointer]="isPlaying"
+                    class="px-4 py-4 sm:px-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition duration-150 ease-in-out group">
                     <div class="flex items-center justify-between">
-                        <div class="text-sm font-medium text-indigo-600 dark:text-indigo-400 truncate">{{ ex.name }}
+                        <div class="flex items-center">
+                            <button *ngIf="isPlaying" (click)="jumpToExercise(i); $event.stopPropagation()"
+                                class="mr-3 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 focus:outline-none">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                            </button>
+                            <div class="text-sm font-medium text-indigo-600 dark:text-indigo-400 truncate">{{ ex.name }}
+                            </div>
                         </div>
-                        <div class="ml-2 flex-shrink-0 flex">
+                        <div class="ml-2 flex-shrink-0 flex space-x-2">
                             <span
                                 class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
                                 {{ ex.durationSeconds / 60 | number: '1.0-1' }}m
@@ -52,12 +63,25 @@
         </div>
 
         <div class="relative">
+            <!-- Buffering State -->
+            <div *ngIf="isBuffering"
+                class="absolute inset-0 flex items-center justify-center z-10 bg-white/80 dark:bg-gray-900/80 rounded-lg backdrop-blur-sm">
+                <div class="text-center">
+                    <p class="text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-widest text-sm mb-2">Get
+                        Ready</p>
+                    <div class="text-6xl font-black text-gray-900 dark:text-white animate-pulse">
+                        {{ bufferTimeRemaining }}
+                    </div>
+                    <p class="mt-4 text-gray-500 text-lg">Next: {{ currentExercise?.name }}</p>
+                </div>
+            </div>
+
             <!-- Status Badge -->
             <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium" [ngClass]="{
                     'bg-red-100 text-red-800': isPaused,
-                    'bg-green-100 text-green-800': !isPaused && currentExercise?.type === 'practice',
-                    'bg-blue-100 text-blue-800': !isPaused && currentExercise?.type === 'rest',
-                    'bg-purple-100 text-purple-800': !isPaused && currentExercise?.type === 'jam'
+                    'bg-green-100 text-green-800': !isPaused && !isBuffering && currentExercise?.type === 'practice',
+                    'bg-blue-100 text-blue-800': !isPaused && !isBuffering && currentExercise?.type === 'rest',
+                    'bg-purple-100 text-purple-800': !isPaused && !isBuffering && currentExercise?.type === 'jam'
                 }">
                 {{ isPaused ? 'PAUSED' : (currentExercise?.type | uppercase) }}
             </span>
