@@ -1,0 +1,271 @@
+{
+    "id": "program-path-to-mastery",
+    "name": "4-Week Path to Mastery (Rock & Metal)",
+    "description": "Balances passion for Metal with a sustainable progress model to prevent injury. Key rule: The Morning Test (stiff finger = reduce pressure).",
+    "weeklyPlan": {
+        "monday": {
+            "isOffDay": false,
+            "routineId": "routine-mastery-mon"
+        },
+        "tuesday": {
+            "isOffDay": false,
+            "routineId": "routine-mastery-tue"
+        },
+        "wednesday": {
+            "isOffDay": false,
+            "routineId": "routine-mastery-wed"
+        },
+        "thursday": {
+            "isOffDay": false,
+            "routineId": "routine-mastery-thu"
+        },
+        "friday": {
+            "isOffDay": false,
+            "routineId": "routine-mastery-fri"
+        },
+        "saturday": {
+            "isOffDay": false,
+            "routineId": "routine-mastery-sat"
+        },
+        "sunday": {
+            "isOffDay": true
+        }
+    },
+    "routines": [
+        {
+            "id": "routine-mastery-mon",
+            "name": "Rhythm & Chop Builder",
+            "description": "Goal: Solidify accuracy at 100 BPM. If stiff finger = 50% pressure.",
+            "exercises": [
+                {
+                    "name": "Engine: The Spider Walk (Fret 5-8)",
+                    "durationSeconds": 600,
+                    "bpm": 90,
+                    "type": "practice",
+                    "description": "Focus on index finger tip—don't let the joint collapse."
+                },
+                {
+                    "name": "BREAK: Shake hands",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": ""
+                },
+                {
+                    "name": "Chop Builder Round 1",
+                    "durationSeconds": 1020,
+                    "bpm": 100,
+                    "type": "practice",
+                    "description": "If stumble, drop to 95 BPM until 5x perfect."
+                },
+                {
+                    "name": "BREAK: Hydrate",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": ""
+                },
+                {
+                    "name": "Performance: Enter Sandman & Kool Thing",
+                    "durationSeconds": 1020,
+                    "type": "jam",
+                    "description": "Consistent palm muting. Use wrist, not arm."
+                },
+                {
+                    "name": "Cool Down: Slow A Major scale",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "All positions. Slow."
+                }
+            ]
+        },
+        {
+            "id": "routine-mastery-tue",
+            "name": "The Solo Zone",
+            "description": "Goal: Master Nothing Else Matters solo (12th fret).",
+            "exercises": [
+                {
+                    "name": "Engine: A Minor Pentatonic",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "Vertical & Horizontal."
+                },
+                {
+                    "name": "BREAK: Stretch fingers",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Gently."
+                },
+                {
+                    "name": "Blueprint: E Minor Pentatonic (Pos 1 @ 12th)",
+                    "durationSeconds": 1020,
+                    "bpm": 80,
+                    "type": "practice",
+                    "description": "New Scale. Key to the solo."
+                },
+                {
+                    "name": "BREAK: Look away",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Look away from the guitar."
+                },
+                {
+                    "name": "Solo: Nothing Else Matters Chunks",
+                    "durationSeconds": 1320,
+                    "type": "practice",
+                    "description": "12th fret bend, 15th pull-offs. Gentle vibrato."
+                },
+                {
+                    "name": "Cool Down: Clean A Major (Pos 1)",
+                    "durationSeconds": 300,
+                    "type": "practice",
+                    "description": "Very slowly."
+                }
+            ]
+        },
+        {
+            "id": "routine-mastery-wed",
+            "name": "Active Recovery (Classic Rock)",
+            "description": "Goal: Maintain calluses without straining tendons. Light touch.",
+            "exercises": [
+                {
+                    "name": "Engine: Open Chord Transitions",
+                    "durationSeconds": 600,
+                    "bpm": 70,
+                    "type": "practice",
+                    "description": "G, C, D, Am, Em. Minimum movement."
+                },
+                {
+                    "name": "Repertoire: Wish You Were Here / Simple Man",
+                    "durationSeconds": 900,
+                    "type": "jam",
+                    "description": "Acoustic feel. Let notes ring."
+                },
+                {
+                    "name": "Repertoire: House of the Rising Sun",
+                    "durationSeconds": 900,
+                    "type": "jam",
+                    "description": "Focus on arpeggio picking."
+                },
+                {
+                    "name": "BREAK: Index Check",
+                    "durationSeconds": 300,
+                    "type": "rest",
+                    "description": "Stop if index finger feels hot/throbbing."
+                }
+            ]
+        },
+        {
+            "id": "routine-mastery-thu",
+            "name": "The Mechanic (Lead Sync)",
+            "description": "Goal: Sync left and right hand.",
+            "exercises": [
+                {
+                    "name": "Engine: Trill Drills (12th fret)",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "Hammer/Pull. Snap of finger leaving string."
+                },
+                {
+                    "name": "BREAK: Wrist circles",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": ""
+                },
+                {
+                    "name": "Blueprint: A Major 3-note-per-string",
+                    "durationSeconds": 1020,
+                    "bpm": 90,
+                    "type": "practice",
+                    "description": "Strict Alternate Picking."
+                },
+                {
+                    "name": "BREAK: Hydrate",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": ""
+                },
+                {
+                    "name": "Chop Builder Round 1 (Hardest 3)",
+                    "durationSeconds": 1320,
+                    "bpm": 80,
+                    "type": "practice",
+                    "description": "Start 80, end 110."
+                },
+                {
+                    "name": "Cool Down: Slow Blues Improv",
+                    "durationSeconds": 300,
+                    "type": "jam",
+                    "description": "A Minor."
+                }
+            ]
+        },
+        {
+            "id": "routine-mastery-fri",
+            "name": "Barre & Power Stamina",
+            "description": "Goal: Cleaning up transitions. NO DEATH GRIP.",
+            "exercises": [
+                {
+                    "name": "Engine: Power Chord Slides",
+                    "durationSeconds": 600,
+                    "bpm": 110,
+                    "type": "practice",
+                    "description": "E/A string. 5th to 7th clean slide."
+                },
+                {
+                    "name": "BREAK: Shake hands",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": ""
+                },
+                {
+                    "name": "Blueprint: Barre Chord Gauntlet",
+                    "durationSeconds": 1020,
+                    "type": "practice",
+                    "description": "F -> C -> G -> Am. Don't death-grip."
+                },
+                {
+                    "name": "BREAK: Massage Webbing",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Massage between thumb/index."
+                },
+                {
+                    "name": "Performance: Nothing Else Matters + Sandman",
+                    "durationSeconds": 1320,
+                    "type": "jam",
+                    "description": "Intro/Verse + Main Riff."
+                },
+                {
+                    "name": "Cool Down: Total Silence",
+                    "durationSeconds": 300,
+                    "type": "rest",
+                    "description": ""
+                }
+            ]
+        },
+        {
+            "id": "routine-mastery-sat",
+            "name": "Full Repertoire Review",
+            "description": "Goal: Endurance and Flow.",
+            "exercises": [
+                {
+                    "name": "Warm-up: Any scale",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "Confident scale."
+                },
+                {
+                    "name": "The Setlist",
+                    "durationSeconds": 2400,
+                    "type": "jam",
+                    "description": "Wish You Were Here, Simple Man, House Rising Sun, Nothing Else Matters, Sandman, Kool Thing. 2-min breaks."
+                },
+                {
+                    "name": "Weak Spot",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "10 mins on the clunky part."
+                }
+            ]
+        }
+    ]
+}

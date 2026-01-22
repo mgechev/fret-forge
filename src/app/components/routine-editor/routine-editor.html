@@ -1,0 +1,106 @@
+<div class="space-y-6">
+    <div class="flex justify-between items-center border-b border-gray-200 dark:border-gray-700 pb-5">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+            {{ isEditMode ? 'Edit Routine' : 'Create Routine' }}
+        </h1>
+        <div class="flex space-x-3">
+            <button (click)="cancel()"
+                class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Cancel
+            </button>
+            <button (click)="save()"
+                class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Save Routine
+            </button>
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Routine Name</label>
+        <div class="mt-1">
+            <input type="text" [(ngModel)]="routine.name"
+                class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border">
+        </div>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Routine Protocol / Description</label>
+        <div class="mt-1">
+            <textarea [(ngModel)]="routine.description" rows="3"
+                class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white p-2 border"></textarea>
+        </div>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 shadow sm:rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+            <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white mb-4">Exercises</h3>
+
+            <ul cdkDropList (cdkDropListDropped)="drop($event)" class="space-y-4">
+                <li *ngFor="let exercise of routine.exercises; let i = index" cdkDrag
+                    class="border dark:border-gray-700 rounded-md p-4 bg-gray-50 dark:bg-gray-900">
+
+                    <!-- Drag Preview / Placeholder styles could be added here, but default is okay for now -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                        <div class="md:col-span-1 flex flex-col items-center justify-center space-y-2 cursor-move"
+                            cdkDragHandle title="Drag to reorder">
+                            <svg class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 8h16M4 16h16" />
+                            </svg>
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <label class="block text-xs font-medium text-gray-500">Name</label>
+                            <input [(ngModel)]="exercise.name" type="text"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white border p-1">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-medium text-gray-500">Type</label>
+                            <select [(ngModel)]="exercise.type"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white border p-1">
+                                <option value="practice">Practice</option>
+                                <option value="rest">Rest</option>
+                                <option value="jam">Jam</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-medium text-gray-500">Duration (sec)</label>
+                            <input [(ngModel)]="exercise.durationSeconds" type="number"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white border p-1">
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-medium text-gray-500">BPM</label>
+                            <input [(ngModel)]="exercise.bpm" placeholder="Optional" type="number"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white border p-1">
+                        </div>
+
+                        <div class="md:col-span-2 text-right flex flex-col space-y-1">
+                            <button (click)="duplicateExercise(i)"
+                                class="text-indigo-600 hover:text-indigo-800 text-sm font-medium">Duplicate</button>
+                            <button (click)="removeExercise(i)"
+                                class="text-red-600 hover:text-red-800 text-sm font-medium">Remove</button>
+                        </div>
+
+                        <div class="md:col-span-12 mt-2">
+                            <label class="block text-xs font-medium text-gray-500">Description</label>
+                            <input [(ngModel)]="exercise.description" type="text"
+                                class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md dark:bg-gray-700 dark:border-gray-600 dark:text-white border p-1">
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <button (click)="addExercise()"
+                class="mt-4 w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-indigo-600 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                + Add Exercise
+            </button>
+        </div>
+        <div class="px-4 py-4 sm:px-6 bg-gray-50 dark:bg-gray-900 rounded-b-lg">
+            <p class="text-sm text-gray-500 dark:text-gray-400">Total Duration: {{ getTotalDuration() / 60 |
+                number:'1.0-0' }} minutes</p>
+        </div>
+    </div>
+</div>

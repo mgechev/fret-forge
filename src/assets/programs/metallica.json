@@ -1,0 +1,322 @@
+{
+    "id": "program-metallica",
+    "name": "Metallica Master Class",
+    "description": "7-day routine to build down-picking endurance and lead speed.",
+    "weeklyPlan": {
+        "monday": {
+            "isOffDay": false,
+            "routineId": "routine-monday"
+        },
+        "tuesday": {
+            "isOffDay": false,
+            "routineId": "routine-tuesday"
+        },
+        "wednesday": {
+            "isOffDay": false,
+            "routineId": "routine-wednesday"
+        },
+        "thursday": {
+            "isOffDay": false,
+            "routineId": "routine-thursday"
+        },
+        "friday": {
+            "isOffDay": false,
+            "routineId": "routine-friday"
+        },
+        "saturday": {
+            "isOffDay": false,
+            "routineId": "routine-saturday"
+        },
+        "sunday": {
+            "isOffDay": true
+        }
+    },
+    "routines": [
+        {
+            "id": "routine-monday",
+            "name": "The Rhythm Engine",
+            "description": "Protocol: +5 Rule (3 perfect days -> +5 BPM), -10 Rule (fighting/tightness -> -10 BPM). Record weekly.",
+            "exercises": [
+                {
+                    "name": "Engine: The Spider Walk",
+                    "durationSeconds": 600,
+                    "bpm": 80,
+                    "type": "practice",
+                    "description": "8th notes. Increase by 5 BPM every 2 mins."
+                },
+                {
+                    "name": "BREAK: Shake hands out",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Do not touch the guitar."
+                },
+                {
+                    "name": "Blueprint: Pentatonic Extensions",
+                    "durationSeconds": 720,
+                    "bpm": 110,
+                    "type": "practice",
+                    "description": "Connecting Pos 1 and 2. Even volume across all strings."
+                },
+                {
+                    "name": "Chop Builder: The Down-Pick Gauntlet",
+                    "durationSeconds": 600,
+                    "bpm": 140,
+                    "type": "practice",
+                    "description": "Strictly down-picks. 1 min chugging / 30s rest."
+                },
+                {
+                    "name": "BREAK: Hydrate & Stretch",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Forearm stretch (extensors and flexors)."
+                },
+                {
+                    "name": "Performance: For Whom the Bell Tolls",
+                    "durationSeconds": 1020,
+                    "bpm": 118,
+                    "type": "jam",
+                    "description": "Focus on the 'crunch' and timing of the power chords."
+                },
+                {
+                    "name": "Cool Down: Open Strumming",
+                    "durationSeconds": 300,
+                    "type": "practice",
+                    "description": "Slow G-C-D strumming with deep breaths."
+                }
+            ]
+        },
+        {
+            "id": "routine-tuesday",
+            "name": "Lead Velocity",
+            "description": "Protocol: +5 Rule (3 perfect days -> +5 BPM), -10 Rule (fighting/tightness -> -10 BPM). Record weekly.",
+            "exercises": [
+                {
+                    "name": "Engine: Alternate Picking (Single String)",
+                    "durationSeconds": 600,
+                    "bpm": 100,
+                    "type": "practice",
+                    "description": "16th notes. Focus on pick economy (small movements)."
+                },
+                {
+                    "name": "BREAK: Finger extensions",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Wrist circles."
+                },
+                {
+                    "name": "Blueprint: 3-Note-Per-String Major Scales",
+                    "durationSeconds": 720,
+                    "bpm": 80,
+                    "type": "practice",
+                    "description": "Alternate picking only."
+                },
+                {
+                    "name": "Chop Builder: Pentatonic Speed Bursts",
+                    "durationSeconds": 600,
+                    "bpm": 90,
+                    "type": "practice",
+                    "description": "Play 3 notes, then a 4-note 'burst' at double speed."
+                },
+                {
+                    "name": "BREAK: Total Silence",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Stop all noise."
+                },
+                {
+                    "name": "Performance: Enter Sandman",
+                    "durationSeconds": 1020,
+                    "bpm": 123,
+                    "type": "jam",
+                    "description": "Main Riff & Bridge. Nail the palm-muted 'swing' feel."
+                },
+                {
+                    "name": "Cool Down: Melodic Improv",
+                    "durationSeconds": 300,
+                    "type": "practice",
+                    "description": "A Minor. No speed."
+                }
+            ]
+        },
+        {
+            "id": "routine-wednesday",
+            "name": "Active Recovery",
+            "description": "Protocol: +5 Rule (3 perfect days -> +5 BPM), -10 Rule (fighting/tightness -> -10 BPM). Record weekly.",
+            "exercises": [
+                {
+                    "name": "Engine: Slow Barre Chord Slides",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "F to G to A. Listen for zero buzzing."
+                },
+                {
+                    "name": "BREAK: Gentle movement",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Relax your shoulders."
+                },
+                {
+                    "name": "Blueprint: Open Chord Songs",
+                    "durationSeconds": 720,
+                    "bpm": 85,
+                    "type": "practice",
+                    "description": "Repertoire review. Focus on the 'ring' of the strings."
+                },
+                {
+                    "name": "Repertoire: Nothing Else Matters",
+                    "durationSeconds": 600,
+                    "type": "jam",
+                    "description": "Intro & Verse. Focus on fingerpicking arpeggios and dynamics."
+                },
+                {
+                    "name": "BREAK: Walk around",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Stand up."
+                },
+                {
+                    "name": "Performance: Fun Songs",
+                    "durationSeconds": 1020,
+                    "type": "jam",
+                    "description": "Play 2-3 songs (not Metallica). Non-critical playing."
+                },
+                {
+                    "name": "Cool Down: Visualization",
+                    "durationSeconds": 300,
+                    "type": "rest",
+                    "description": "Imagine playing your favorite riff on stage."
+                }
+            ]
+        },
+        {
+            "id": "routine-thursday",
+            "name": "The Mechanic",
+            "description": "Protocol: +5 Rule (3 perfect days -> +5 BPM), -10 Rule (fighting/tightness -> -10 BPM). Record weekly.",
+            "exercises": [
+                {
+                    "name": "Engine: Trill Drills",
+                    "durationSeconds": 600,
+                    "bpm": 90,
+                    "type": "practice",
+                    "description": "Continuous Hammer/Pull. 30s per finger pair (1-2, 2-3, 3-4)."
+                },
+                {
+                    "name": "BREAK: Massage thumb",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Massage fretting-hand thumb pad."
+                },
+                {
+                    "name": "Blueprint: The Blues Scale",
+                    "durationSeconds": 720,
+                    "bpm": 105,
+                    "type": "practice",
+                    "description": "Adding the flat 5. Ascending and descending with slides."
+                },
+                {
+                    "name": "Chop Builder: String Skipping",
+                    "durationSeconds": 600,
+                    "bpm": 90,
+                    "type": "practice",
+                    "description": "E-string to D-string. Alternate picking."
+                },
+                {
+                    "name": "BREAK: Shoulder rolls",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Neck stretches."
+                },
+                {
+                    "name": "Performance: Seek & Destroy",
+                    "durationSeconds": 1020,
+                    "bpm": 140,
+                    "type": "jam",
+                    "description": "Intro & Main Riff. Focus on the gallop rhythm."
+                },
+                {
+                    "name": "Cool Down: Chromatic Descent",
+                    "durationSeconds": 300,
+                    "type": "practice",
+                    "description": "Slow chromatic scale descending to fret 1."
+                }
+            ]
+        },
+        {
+            "id": "routine-friday",
+            "name": "The Stamina Test",
+            "description": "Protocol: +5 Rule (3 perfect days -> +5 BPM), -10 Rule (fighting/tightness -> -10 BPM). Record weekly.",
+            "exercises": [
+                {
+                    "name": "Engine: Power Chord Slides",
+                    "durationSeconds": 600,
+                    "bpm": 120,
+                    "type": "practice",
+                    "description": "Move a 5th chord from fret 1 to 12. Move on every quarter note."
+                },
+                {
+                    "name": "BREAK: Hydrate",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": ""
+                },
+                {
+                    "name": "Blueprint: Barre Chord Switch-backs",
+                    "durationSeconds": 720,
+                    "bpm": 100,
+                    "type": "practice",
+                    "description": "Cycle: G Major (Barre) -> C Major (Barre) -> F Major (Barre)."
+                },
+                {
+                    "name": "Chop Builder: Master of Puppets Intro",
+                    "durationSeconds": 600,
+                    "bpm": 150,
+                    "type": "practice",
+                    "description": "Push to 180 BPM. All down-picks."
+                },
+                {
+                    "name": "BREAK: Forearm massage",
+                    "durationSeconds": 180,
+                    "type": "rest",
+                    "description": "Crucial after Puppets drill."
+                },
+                {
+                    "name": "Performance: Fade to Black",
+                    "durationSeconds": 1020,
+                    "type": "jam",
+                    "description": "Acoustic Intro & Rhythm. Switch between clean arpeggios and heavy power chords."
+                },
+                {
+                    "name": "Cool Down: Open Chords",
+                    "durationSeconds": 300,
+                    "type": "practice",
+                    "description": "Slow, open chord progression. Zero tension."
+                }
+            ]
+        },
+        {
+            "id": "routine-saturday",
+            "name": "The Setlist",
+            "description": "Protocol: Record your Setlist. Listen back for timing. +5/-10 Rule applies.",
+            "exercises": [
+                {
+                    "name": "Engine: Free Warm-up",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "Play whatever feels good."
+                },
+                {
+                    "name": "THE SETLIST",
+                    "durationSeconds": 2400,
+                    "type": "jam",
+                    "description": "Full Set: Nothing Else Matters, Bell Tolls, Sandman, Seek & Destroy, Puppets. 1-min breaks between songs."
+                },
+                {
+                    "name": "The Weakest Link",
+                    "durationSeconds": 600,
+                    "type": "practice",
+                    "description": "Identify the one riff that tripped you up. Play it 20 times perfectly at 50% speed."
+                }
+            ]
+        }
+    ]
+}

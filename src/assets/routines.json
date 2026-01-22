@@ -1,0 +1,14 @@
+[
+    {
+        "id": "program-metallica",
+        "name": "Metallica Master Class",
+        "file": "programs/metallica.json",
+        "description": "7-day routine to build down-picking endurance and lead speed."
+    },
+    {
+        "id": "program-path-to-mastery",
+        "name": "4-Week Path to Mastery (Rock & Metal)",
+        "file": "programs/path-to-mastery.json",
+        "description": "Balances passion for Metal with a sustainable progress model to prevent injury."
+    }
+]
