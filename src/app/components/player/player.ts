@@ -83,8 +83,12 @@ export class Player implements OnInit, OnDestroy {
     return this.currentExerciseIndex > 0;
   }
 
-  start() {
+  async start() {
     if (!this.routine || this.routine.exercises.length === 0) return;
+
+    // Resume AudioContext on user interaction (iOS requirement)
+    await this.audioService.resumeContext();
+
     this.isPlaying = true;
     this.startBuffer();
   }

@@ -25,6 +25,13 @@ export class AudioService {
     }
   }
 
+  public async resumeContext() {
+    this.initContext();
+    if (this.audioContext?.state === 'suspended') {
+      await this.audioContext.resume();
+    }
+  }
+
   start(bpm: number) {
     this.initContext();
     if (this.isPlaying) return;
